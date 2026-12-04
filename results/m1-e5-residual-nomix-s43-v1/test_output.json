@@ -1,0 +1,68 @@
+{
+  "run": "m1-e5-residual-nomix-s43-v1",
+  "weights": "best.pt",
+  "split": "test",
+  "n_samples": 1975,
+  "accuracy": 0.7822784810126582,
+  "f1_macro": 0.7091588470098704,
+  "per_class": {
+    "Cyst": {
+      "precision": 0.8936170212765957,
+      "recall": 0.7368421052631579,
+      "f1-score": 0.8076923076923077,
+      "support": 513.0
+    },
+    "Normal": {
+      "precision": 0.798689138576779,
+      "recall": 0.97709049255441,
+      "f1-score": 0.8789283874291602,
+      "support": 873.0
+    },
+    "Stone": {
+      "precision": 0.5702247191011236,
+      "recall": 0.9022222222222223,
+      "f1-score": 0.6987951807228916,
+      "support": 225.0
+    },
+    "Tumor": {
+      "precision": 0.8671875,
+      "recall": 0.30494505494505497,
+      "f1-score": 0.45121951219512196,
+      "support": 364.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Cyst",
+      "Normal",
+      "Stone",
+      "Tumor"
+    ],
+    "matrix": [
+      [
+        378,
+        0,
+        132,
+        3
+      ],
+      [
+        0,
+        853,
+        6,
+        14
+      ],
+      [
+        22,
+        0,
+        203,
+        0
+      ],
+      [
+        23,
+        215,
+        15,
+        111
+      ]
+    ]
+  }
+}
