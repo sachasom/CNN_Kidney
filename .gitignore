@@ -4,3 +4,5 @@ archive/
 CT-KIDNEY-DATASET-Normal-Cyst-Tumor-Stone/
 .vscode
 __pycache__/
+.ipynb_checkpoints/
+*.keras
