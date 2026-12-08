@@ -12,7 +12,7 @@ Dataset: [CT Kidney Dataset](https://www.kaggle.com/datasets/nazmul0087/ct-kidne
 notebooks/
   01_EDA.ipynb                data exploration
   02_preprocessing.ipynb      duplicates, series of slices, train / validation / test split by series
-  03_cnn_baseline.ipynb       model 1: baseline CNN + comparison with a random split
+  03_cnn_baseline.ipynb       model 1: baseline CNN + comparison with a random split and with the gray levels alone
   04_cnn_improvements.ipynb   improvements of the CNN from scratch (ablation study, 3 seeds)
   05_transfer_learning.ipynb  model 2: pre-trained ResNet50 (frozen base, fine-tuning, two steps)
   06_comparison.ipynb         comparison of all the runs
@@ -66,6 +66,10 @@ Test set split by series, mean over 3 seeds:
 | ResNet50, ImageNet, full fine-tuning | 0.92 | 0.91 | 0.84 |
 | ResNet50, random weights | 0.73 | 0.70 | 0.35 |
 
+A simple classifier that only sees the gray levels of each slice (not the shapes) already gets 0.58 macro F1
+(notebook 03). Part of the class can be guessed from how the images look overall, so the scores should be
+compared to this and not only to a random guess (0.25).
+
 The details and the discussion are in the "Conclusions" cell of each notebook.
 
 ## Still to do
@@ -75,4 +79,6 @@ have time for:
 
 1. a cross-validation by series, because the test set only has 46 series (5 of them Tumor);
 2. the vote per series and TTA for the fine-tuned ResNet50 (only done for the CNN e6 in notebook 04);
-3. look at the two Stone series that every model misses (`Stone_0176` and `Stone_0177`).
+3. look at the two Stone series that every model misses (`Stone_0176` and `Stone_0177`);
+4. check which part of the image the models look at (for example with Grad-CAM), to be sure they use the kidneys
+   and not only the gray levels.
