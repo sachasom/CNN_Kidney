@@ -1,0 +1,33 @@
+{
+  "name": "e0-baseline",
+  "model": "cnn",
+  "block": "plain",
+  "widths": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "dropout": 0.3,
+  "drop2d": 0.0,
+  "freeze_base": false,
+  "pretrained": true,
+  "finetune_from": null,
+  "img_size": 128,
+  "crop": false,
+  "augment": "flip",
+  "sampler": "random",
+  "mixup": null,
+  "epochs": 10,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "class_weights": true,
+  "loss": "crossentropy",
+  "focal_gamma": 2.0,
+  "label_smoothing": 0.0,
+  "select": "accuracy",
+  "patience": null,
+  "min_epochs": 0,
+  "seed": 44
+}

@@ -1,0 +1,33 @@
+{
+  "name": "tl-frozen",
+  "model": "resnet50",
+  "block": "plain",
+  "widths": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "dropout": 0.3,
+  "drop2d": 0.0,
+  "freeze_base": true,
+  "pretrained": true,
+  "finetune_from": null,
+  "img_size": 192,
+  "crop": true,
+  "augment": "strong",
+  "sampler": "random",
+  "mixup": null,
+  "epochs": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "class_weights": true,
+  "loss": "crossentropy",
+  "focal_gamma": 2.0,
+  "label_smoothing": 0.1,
+  "select": "f1",
+  "patience": 5,
+  "min_epochs": 5,
+  "seed": 42
+}

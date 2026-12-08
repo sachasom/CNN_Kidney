@@ -1,0 +1,38 @@
+{
+  "name": "e4-residual",
+  "model": "cnn",
+  "block": "residual",
+  "widths": [
+    32,
+    64,
+    128,
+    256,
+    256
+  ],
+  "dropout": 0.3,
+  "drop2d": 0.1,
+  "freeze_base": false,
+  "pretrained": true,
+  "finetune_from": null,
+  "img_size": 128,
+  "crop": true,
+  "augment": "strong",
+  "sampler": "balanced",
+  "mixup": {
+    "alpha": 0.4,
+    "cutmix_prob": 0.5,
+    "prob": 0.8
+  },
+  "epochs": 30,
+  "batch_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "class_weights": false,
+  "loss": "crossentropy",
+  "focal_gamma": 2.0,
+  "label_smoothing": 0.1,
+  "select": "f1",
+  "patience": 8,
+  "min_epochs": 15,
+  "seed": 42
+}

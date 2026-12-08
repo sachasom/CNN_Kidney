@@ -31,7 +31,8 @@ pip install -r requirements.txt
 ```
 
 You need TensorFlow 2.16 or newer (Keras 3). On Windows, TensorFlow does not use the GPU: use WSL2, Linux or
-Google Colab to train the models in a reasonable time.
+Google Colab to train the models in a reasonable time. On Linux or WSL2, `pip install "tensorflow[and-cuda]"`
+installs TensorFlow with CUDA (we used TensorFlow 2.22).
 
 Download the dataset from Kaggle and unzip it in `archive/`, to get
 `archive/CT-KIDNEY-DATASET-Normal-Cyst-Tumor-Stone/CT-KIDNEY-DATASET-Normal-Cyst-Tumor-Stone/{Cyst,Normal,Stone,Tumor}/`.
@@ -39,8 +40,9 @@ Download the dataset from Kaggle and unzip it in `archive/`, to get
 ## Run
 
 Run the notebooks in order. Notebook 02 creates `data/` (the split) and must be run before the models.
-Notebooks 04 and 05 train a lot of models (several hours on a small GPU). A finished run is not trained again,
-so you can restart them after an interruption.
+Notebooks 04 and 05 train a lot of models: about 3 hours for 04 and 2 hours for 05 on our GPU (RTX 5070, 12 GB,
+TensorFlow in WSL2). A finished run is not trained again, so you can restart a notebook after an interruption and
+it continues where it stopped.
 
 To run them without keeping Jupyter open:
 
@@ -48,16 +50,29 @@ To run them without keeping Jupyter open:
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/04_cnn_improvements.ipynb
 ```
 
+All runs use a batch of 64. ResNet50 at 192 px needs about 7 GB of GPU memory. With a smaller GPU, lower
+`batch_size` in the config of the step and say it in the text. On our GPU, training many models in the same
+notebook kernel crashed once with a cuDNN error: restarting the notebook was enough.
+
+## Main results
+
+Test set split by series, mean over 3 seeds:
+
+| model | accuracy | macro F1 | Tumor recall |
+|---|---|---|---|
+| e0, baseline CNN | 0.75 | 0.63 | 0.14 |
+| e6, residual CNN, crop, 192 px | 0.84 | 0.80 | 0.34 |
+| ResNet50, ImageNet, frozen base | 0.53 | 0.41 | 0.31 |
+| ResNet50, ImageNet, full fine-tuning | 0.92 | 0.91 | 0.84 |
+| ResNet50, random weights | 0.73 | 0.70 | 0.35 |
+
+The details and the discussion are in the "Conclusions" cell of each notebook.
+
 ## Still to do
 
-Notebooks 01, 02 and 03 have been run. Notebooks 04 and 05 have not been run with this Keras version yet (too
-slow on a laptop CPU). For now, their conclusions use the results of the first version of the project (PyTorch).
-To do on the desktop PC:
+All the notebooks have been run with the Keras version and their conclusions use these results. Ideas we did not
+have time for:
 
-1. run `04_cnn_improvements.ipynb` (8 steps x 3 seeds), then update the table and the text of the
-   "Conclusions" cell with the new numbers;
-2. run `05_transfer_learning.ipynb`, then write its "Conclusions" cell (the questions to answer are already there);
-3. run `06_comparison.ipynb` and update its conclusion.
-
-With the GTX 1650 (4 GB), if you get an out-of-memory error, lower `batch_size` in the config of the step
-(for example 32 to 16 for e6, 16 to 8 for ResNet50) and say it in the text.
+1. a cross-validation by series, because the test set only has 46 series (5 of them Tumor);
+2. the vote per series and TTA for the fine-tuned ResNet50 (only done for the CNN e6 in notebook 04);
+3. look at the two Stone series that every model misses (`Stone_0176` and `Stone_0177`).
